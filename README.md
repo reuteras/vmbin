@@ -1,5 +1,7 @@
 # vmbin
 
+<img src="assets/logo.png" alt="vmbin icon" width="96">
+
 General setup scripts for VMs.
 
 - `install-docker.sh` — installs Docker Engine via the official APT repo (Ubuntu/Debian).
