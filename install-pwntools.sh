@@ -1,12 +1,14 @@
 #!/bin/bash
 
-# Get python3 version
-PYTHON_VERSION=$(dpkg --list | grep -Eo "python3\.[0-9]+" | uniq | tail -1)
+set -euo pipefail
 
 sudo apt-get update
-sudo apt-get install -y python3 python3-pip python3-dev "${PYTHON_VERSION}-venv" git libssl-dev libffi-dev build-essential
+sudo apt-get install -y curl python3 python3-pip python3-dev python3-venv git libssl-dev libffi-dev build-essential
+
+# The uv installer puts uv here, which may not be in PATH yet
+export PATH="$HOME/.local/bin:$PATH"
 
 # Ugly curl | sh install but this is for CTF VMs
-which uv || curl -LsSf https://astral.sh/uv/install.sh | sh
+command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh
 
 uv tool install pwntools
